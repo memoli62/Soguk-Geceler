@@ -191,7 +191,7 @@ function createWorld(){
    const saved=new T.Vector3(Infinity,Infinity,Infinity)
    return t=>{
      const p=camera.position,d=sign*(p.z-z)
-     if(d<.05||t-last<(id?33:110)||(!id&&saved.distanceToSquared(p)<.0001&&t-last<900))return
+     if(d<.05||t-last<(id?45:140)||(!id&&saved.distanceToSquared(p)<.0001&&t-last<900))return
      camera.updateMatrixWorld()
      frustum.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
      if(!frustum.intersectsSphere(new T.Sphere(pos,Math.hypot(w,h)/2)))return
@@ -200,7 +200,9 @@ function createWorld(){
      const dx=-sign*(x-p.x),dy=y-p.y
      eye.projectionMatrix.makePerspective(dx-w/2,dx+w/2,dy+h/2,dy-h/2,d+.002,d+12)
      panel.visible=false
-     renderer.setRenderTarget(buffer);renderer.render(dorm,eye);renderer.setRenderTarget(null)
+     const auto=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false
+      renderer.setRenderTarget(buffer);renderer.render(dorm,eye);renderer.setRenderTarget(null)
+      renderer.shadowMap.autoUpdate=auto
      panel.visible=true
    }
  }
@@ -827,7 +829,7 @@ function createWorld(){
    light(x,2.68,0,0xc1fffc,5.4,6)
  }
  room=dorm
- function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,touchEnabled()?1.1:1.5));renderer.setSize(innerWidth,innerHeight)}
+ function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,touchEnabled()?1.1:1.25));renderer.setSize(innerWidth,innerHeight)}
  resize();window.addEventListener('resize',resize)
  function pose(menu=false){
    zoom=null;keys.clear()
@@ -837,9 +839,12 @@ function createWorld(){
  }
  pose(true)
  let campus,aimZ=0
+  // Shader'lar ilk görüldüğü anda değil, önceden derlenir (ayna ve sahne geçişlerindeki takılmayı önler).
+  function warm(){try{camera.layers.enable(1);for(const s of [dorm,laundry,campus].filter(Boolean))renderer.compile(s,camera)}catch(e){}finally{camera.layers.disable(1)}}
+  setTimeout(warm,800);setTimeout(warm,4000);setTimeout(warm,9000)
  dorm.name='dorm';laundry.name='laundry'
  function initCampus(world){
-   campus=createCampus(world,texture)
+   campus=createCampus(world,texture);setTimeout(warm,60)
    return campus
  }
  function visit(scene,x,z,tx,tz){
@@ -929,7 +934,7 @@ function createWorld(){
      if(landscape.visible){
        exterior.visible=false;for(const reflect of reflectWindows)reflect(t);exterior.visible=true
      }
-     if(camera.position.x>-2.12&&camera.position.x<1.85&&camera.position.z<.32)reflectMirror(t)
+     if(camera.position.x>-2.12&&camera.position.x<1.85&&camera.position.z<.32){const v=landscape.visible;landscape.visible=false;reflectMirror(t);landscape.visible=v}
    }
    renderer.render(room,camera)
    if(film||active&&mode!=='wake'&&mode!=='film'&&mode!=='dialogue'&&(!zoom||t-zoom.time<390))hands.draw(renderer,film?film.light:room===laundry?1.28:.9)

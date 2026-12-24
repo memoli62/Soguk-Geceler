@@ -1,5 +1,9 @@
+let touchOverride=null
 function touchEnabled(){
- return 'ontouchstart' in window||navigator.maxTouchPoints>0||matchMedia('(max-width:900px)').matches
+ if(touchOverride!==null)return touchOverride
+ const coarse=matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches
+ const mobileUA=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')
+ return coarse||mobileUA
 }
 function createTouchControls(world,ending){
  const pad=$('#touchPad'),stick=$('#stick'),nub=stick.querySelector('i')
@@ -77,6 +81,9 @@ function createTouchControls(world,ending){
  // İkinci parmak başka bir eylemdeyken çubuğun durumu korunur.
  pad.oncontextmenu=e=>e.preventDefault()
  addEventListener('blur',reset);addEventListener('resize',layout)
+ addEventListener('keydown',e=>{
+   if(active&&['KeyW','KeyA','KeyS','KeyD'].includes(e.code)){touchOverride=false;layout()}
+ })
  document.addEventListener('visibilitychange',reset)
  layout();return {sync}
 }

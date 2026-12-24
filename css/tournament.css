@@ -1,0 +1,66 @@
+#hud.cat #hint{top:81%}
+#hud.cat #dot{opacity:.22;width:6px;height:6px}
+#pc.kadro #apps{top:var(--top);display:grid;grid-template-columns:repeat(2,110px);align-content:start;gap:5px;overflow-y:auto}
+#pc.kadro #apps button{width:110px}
+#pc.kadro article{top:var(--top);bottom:64px;left:calc(2vw + 240px);right:4%}
+#mail{position:relative}
+#mail.unread:after{content:'1';background:#dc434a;border:2px solid #07121c;position:absolute;top:0;right:23%;border-radius:50%;width:20px;height:20px}
+.groupChat{display:flex;flex-direction:column}
+.groupChat header{flex:none;padding:8px 18px;border-bottom:1px solid #344556}
+.groupChat header strong:before{content:'#';color:#84d6ca;margin-right:9px}
+.groupChat #content{padding:0;flex:1;min-height:0}
+#squad{height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#111d2c,#08121d);font-size:clamp(13px,1vw,17px)}
+#history,#gameLog,#summary{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#435569 #0b1420}
+#history{padding:12px 4%;flex:1}
+#history>div{padding:8px 14px;margin:0 0 8px;width:fit-content;max-width:91%;background:#203044;border-radius:2px 14px 14px;white-space:pre-wrap;line-height:1.4;animation:listsIn .26s}
+#history [data-name="Sen"]{margin-left:auto;background:#15464c;border-radius:14px 2px 14px 14px}
+#history strong{color:#91c7fc;font-size:.92em}
+#history [data-name="Abdullah"] strong{color:#ffc081}
+#history [data-name="Selin"] strong{color:#edacf1}
+#history [data-name="Sen"] strong,#history [data-name="Kaan"] strong,#history small{color:#7fe3c9}
+#typing{font-style:italic;color:#a5bcd1;padding:0 4%;animation:pulse .9s infinite alternate}
+#replies{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:#0f1b2c}
+#replies:not(:empty){padding:10px;border-top:1px solid #2f4856}
+#replies button{font-size:14px;padding:8px 13px;border:1px solid #608590;border-radius:6px;background:#192d40}
+#replies button:hover{background:#275065;color:white}
+#tournament{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 25%,#163a48,#091622 58%,#060e18);display:flex;flex-direction:column}
+#tournament header{min-height:44px;justify-content:space-between;padding:8px 3%;background:#0b1824;border-bottom:1px solid #3b5260;gap:12px}
+#tournament>header{letter-spacing:.04em;color:#ead4a8}
+#quitMatch{font-size:24px}
+.matchCenter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;flex:1;min-height:0}
+.matchCenter img{height:min(29vh,230px)}
+.matchCenter h2{margin:0;font:clamp(26px,4vw,58px) Georgia;color:#f4e3c1}
+.matchCenter button,#prepare{padding:14px 32px;background:#e4c28a;color:#13202d;border:1px solid #ffda9c;font-size:18px;border-radius:3px}
+.matchCenter button:disabled{opacity:.42;cursor:default}
+.matchCenter button:not(:disabled):hover,#prepare:hover{background:#ffe2ad}
+#matchLive{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%}
+#logPanel,#mapPanel{display:flex;flex-direction:column;min-width:0;position:relative}
+#logPanel{border-right:1px solid #415562;background:#08111bde}
+#gameLog{flex:1;padding:0 4%}
+#gameLog>div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #223243;padding:13px 0;font-size:clamp(13px,1.15vw,18px);line-height:1.5}
+#gameLog strong{font:600 12px monospace}
+#gameLog button{white-space:nowrap;font-size:12px;padding:6px 9px;border:1px solid #4a5869;border-radius:4px;color:#c4d1df}
+#gameLog button:hover,#gameLog .marked{background:#52212b;border-color:#ac5160;color:#ffb2bb}
+#logPanel>div:last-child{padding:14px 4%;background:#122536}
+#count{float:right;color:#ffc686}
+#gameTime{font:600 18px monospace;color:#a3f2de}
+#arena{position:relative;flex:1;display:grid;place-items:center;min-height:0;container-type:size}
+#arena canvas{width:min(95cqw,95cqh);border-radius:5%;border:2px solid #567573;box-shadow:0 12px 30px #0005}
+#kills{position:absolute;top:6px;right:8px;text-align:right;font:bold 13px monospace;pointer-events:none}
+#kills div{background:#040c15e0;border-right:2px solid;padding:5px 10px;margin:2px 0;animation:feed 4s both}
+@keyframes feed{0%{opacity:0;transform:translateY(-6px)}10%,84%{opacity:1;transform:none}100%{opacity:0}}
+#endMatch{position:absolute;inset:44px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#06111cda;gap:20px;text-align:center;padding:5%}
+#endMatch strong{color:#ebd2a3;font:clamp(21px,3vw,42px) Georgia}
+#warning{color:#ffb6a7}
+#summary{white-space:pre-line;padding:22px 34px;border:1px solid #637888;background:#0b1a29;line-height:1.65;max-height:calc(100vh - var(--top) - 110px)}
+#summary:first-line{color:#ebd2a3;font:bold 20px Georgia}
+#reportCard{padding-top:var(--top)}
+@media(max-width:850px){
+ #pc.kadro #apps{grid-template-columns:1fr}
+ #pc.kadro article{left:132px;right:2%}
+ #replies button{font-size:12px;padding:6px}
+ #gameLog button{padding:5px}
+}
+body:has(#client:not([hidden]) #tournament:not([hidden]) #reportCard:not([hidden])) #tracker{top:58px}
+#reportCard{padding-top:calc(var(--top) + 6px);padding-bottom:10px}
+#reportCard button{flex:none}

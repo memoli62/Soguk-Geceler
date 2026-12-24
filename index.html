@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/ufuk.svg">
+<title>Soğuk Geceler • Işık BKFK ve Espor</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tournament.css">
+<link rel="stylesheet" href="css/phone.css"><link rel="stylesheet" href="css/applications.css">
+<link rel="stylesheet" href="css/project.css">
+<link rel="stylesheet" href="css/finale.css">
+<link rel="stylesheet" href="css/arena.css">
+<link rel="stylesheet" href="css/mobile.css">
+<body>
+<div id="touchPad" hidden>
+ <div id="lookPad"></div><div id="stick" aria-label="Hareket"><i></i></div>
+ <button id="usePad">E<small>Etkileşim</small></button><button id="pausePad" aria-label="Duraklat">Ⅱ</button>
+ <button id="runPad">KOŞ</button><button id="jumpPad">ZIPLA</button>
+</div>
+<div id="trance" hidden></div>
+<section id="decision" hidden><button id="dream">Hiçbir şey yapmadan bekle</button><button id="escape">Kendini aş ve kaç</button></section>
+<section id="chase" hidden><output></output><div>[SHIFT] Basılı Tut: Hızlan　 |　 [SPACE]: Engellerden Atla　 |　 [A / D]: Yön Ver</div></section>
+<section id="ending" hidden><h1></h1><button id="again">Kaçışı Tekrar Dene</button><button id="homeMenu">Ana Menüye Dön</button></section>
+<main id="view"></main><div id="shade"></div>
+<section id="menu">
+<header><img src="assets/logo.png" alt="BKFK E-Spor"><div>IŞIK ÜNİVERSİTESİ<small>BKFK & ESPOR KULÜBÜ</small></div></header>
+<div class="center">
+<h1>Soğuk <br>Geceler</h1>
+<nav>
+<button id="start"><svg viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z" fill="currentColor"/></svg><span>Oyuna Başla</span><b>→</b></button>
+<button id="controls"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Kontroller</button>
+<button id="options"><svg viewBox="0 0 24 24"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Ayarlar</button>
+</nav></div>
+<footer><button id="mute"><i>▂▅▇▃▆</i><span>Ses açık</span></button><span>v0.1.0</span></footer>
+</section>
+<dialog id="panel"><button class="close" aria-label="Kapat">×</button>
+<div id="guide"><h2>Kontroller</h2><p>Hareket <kbd>W A S D</kbd></p><p>Bakış <kbd>Fare</kbd></p><p>Etkileşim <kbd>E</kbd></p><p>Duraklat / Bilgisayardan kalk <kbd>Esc</kbd></p></div>
+<div id="settings"><h2>Ayarlar</h2><label>Ses düzeyi<input type="range" id="volume" value="45"></label><label>Fare hassasiyeti<input type="range" min="1" max="100" id="speed" value="40"></label></div>
+</dialog>
+<section id="hud" hidden><div id="dot"></div><div id="hint"></div><div id="notice"></div></section>
+<section id="pc" hidden><div id="apps"></div><article hidden><header><strong></strong><button aria-label="Kapat">×</button></header><div id="content"></div></article>
+<footer><button id="leave">↩ &nbsp; Bilgisayardan Kalk</button><time></time></footer></section>
+<aside id="goalBanner" role="status" aria-live="polite" hidden><small></small><strong></strong></aside>
+<aside id="tracker" hidden>
+ <div><h3>GÖREV</h3><ul id="tasks"></ul><div id="mealStep"></div></div>
+ <div><h3>TO-DO</h3><ul id="todos"></ul></div>
+</aside>
+<section id="client" hidden>
+ <div id="tournament" hidden>
+ <header><strong>Işık BKFK &amp; Espor — Turnuva Gözetmen Paneli</strong><button id="quitMatch" aria-label="Paneli kapat">×</button></header>
+ <div id="matchIntro" class="matchCenter"><img src="assets/logo.png" alt=""><h2>Vadi Arenası Turnuvası</h2><div id="waiting">Önce kadro sohbetine yanıt ver.</div><button id="startMatch">Turnuvayı Başlat</button></div>
+ <div id="matchLive" hidden>
+  <div id="logPanel"><header>Oyun içi sohbet</header><div id="gameLog"></div><div>Raporlanan Mesaj Sayısı <strong id="count">0</strong></div></div>
+  <div id="mapPanel"><header><strong id="score">Mavi 0 – 0 Kırmızı</strong><time id="gameTime">04:00</time></header>
+   <div id="arena"><canvas width="640" height="640"></canvas><div id="kills"></div></div>
+   <div id="endMatch" hidden><strong>MAÇ SONA ERDİ</strong><button id="prepare">Raporu Hazırla</button><div id="warning"></div></div>
+  </div>
+ </div>
+ <div id="reportCard" class="matchCenter" hidden><div id="summary"></div><button id="goGroup">Kadro sohbetine dön</button></div>
+</div>
+<canvas id="valley" width="1280" height="720" hidden></canvas>
+ <div id="lobby" hidden>
+   <button id="quitClient" aria-label="İstemciyi kapat">×</button>
+   <small>KIŞ SEZONU　 /　 01</small><h2>VADİ<br>ARENASI</h2>
+   <div>5 × 5　 •　 KUZEY GEÇİDİ</div>
+   <button id="search">Karşılaşma Ara</button>
+ </div>
+ <div id="queue" hidden><strong></strong><time></time></div>
+ <div id="defeat" hidden><div>BOZGUN</div></div>
+</section>
+<time id="lateTime" hidden>03:52</time>
+<section id="phone" hidden><div id="handset">
+ <div class="status"><time></time><i></i><svg viewBox="0 0 54 14" aria-hidden="true"><path d="M0 10h3v3H0zm5-3h3v6H5zm5-3h3v9h-3zm5-3h3v12h-3zM21 5q6-6 12 0l-6 8z"/><rect x="36" y="2" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><path d="M38 4h11v6H38zm15 1h1v4h-1z"/></svg></div>
+ <div id="phonePage"></div><button id="enableAlarm" hidden>Sesi aç</button>
+</div></section>
+<div id="steam" hidden></div>
+<section id="dialogue" hidden><div class="speech">
+ <div class="portrait"><img src="assets/vn-student.jpg" alt=""></div><strong></strong><output></output><span>SOL TIK ▶</span>
+</div></section>
+<div id="eyes" hidden></div><button id="skip" hidden>[ESC / Space - Atla]</button>
+<div id="card" hidden></div><div id="static"></div>
+<script src="js/three.min.js"></script>
+<script src="js/logo.js"></script><script src="js/audio.js"></script><script src="js/faceAtlas.js"></script><script src="js/characterBuilder.js"></script><script src="js/student.js"></script><script src="js/kitchen.js"></script><script src="js/cat.js"></script><script src="js/roommates.js"></script><script src="js/materials.js"></script><script src="js/scene3d.js"></script>
+<script src="js/dialogue.js"></script><script src="js/tournament.js"></script><script src="js/applications.js"></script><script src="js/arena.js"></script><script src="js/mobile.js"></script><script src="js/pcOverlay.js"></script><script src="js/actsData.js"></script><script src="js/questEngine.js"></script><script src="js/prologue.js"></script><script src="js/earlyFinale.js"></script><script src="js/snow.js"></script><script src="js/finale.js"></script><script src="js/phoneOverlay.js"></script><script src="js/bathroomFinale.js"></script><script src="js/frpPoster.js"></script><script src="js/campus.js"></script><script src="js/act3.js"></script><script src="js/project.js"></script><script src="js/main.js"></script>
+</body></html>

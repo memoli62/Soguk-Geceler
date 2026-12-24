@@ -1,0 +1,14 @@
+#valley{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#client:has(#lobby[hidden]) #valley{object-fit:contain}
+#lobby,#defeat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff4d2;text-align:center}
+#lobby{background:linear-gradient(#040b2355,transparent 27%,#070b1a81 56%,#080c1a);gap:clamp(12px,4vh,48px)}
+#lobby small,#lobby>div{font:700 clamp(12px,2vmin,19px) monospace;letter-spacing:.18em;text-shadow:0 2px 5px #000}
+#lobby h2{font:900 min(16vw,15vh)/.88 Georgia;letter-spacing:.025em;margin:0;color:#14172b;-webkit-text-stroke:1px #ffe1ad;text-shadow:0 4px #ffce87,0 10px 28px #0d0b1c}
+#quitClient{position:absolute;right:3%;top:4%;width:46px;height:46px;justify-content:center;background:#091221ba;font-size:29px;border:1px solid #fbd69d80}
+#search{margin-top:4vh;background:#ffda94;color:#131125;box-shadow:0 0 0 4px #171427,0 0 0 5px #d99762;padding:14px 30px;letter-spacing:.04em;font-size:clamp(17px,3vmin,26px)}
+#search:hover{background:#fff4cc}
+#search:disabled{opacity:.55}
+#defeat{background:radial-gradient(ellipse,#631326cc,#100510ee 69%);padding-bottom:15vh}
+#defeat div{border-block:2px solid #f2896d;padding:.25em .32em .25em .46em;background:linear-gradient(90deg,transparent,#390411,transparent);color:#ffe5bd;font:900 min(15vw,15vh) Georgia;letter-spacing:.14em;text-shadow:0 0 28px #f13837;animation:fallIn .8s both}
+#defeat:after{content:"";background:#ef705a;width:18px;height:18px;transform:rotate(45deg);margin-top:-10px}
+@keyframes fallIn{from{opacity:0;transform:scale(1.28)}}

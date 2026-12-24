@@ -1,0 +1,25 @@
+#pc.projectPC #apps{grid-template-columns:1fr;bottom:56px}
+#pc.projectPC #apps button{font-size:12px;line-height:1.14;gap:4px}
+#pc.projectPC #apps svg{width:clamp(24px,4.5vh,39px)}
+#pc.projectPC #storyBot svg{color:#c2a4ff}
+#pc.projectPC #codeDesk svg{color:#5fe2c6}
+#pc.projectPC #clubGroup svg{color:#94d98c}
+#pc.projectPC article{left:max(148px,18vw);right:7vw;bottom:60px;border:1px solid #446381;border-radius:10px;background:linear-gradient(145deg,#12243a,#091320 68%);scrollbar-color:#405878 #0c1c28}
+.projectPC article header{font-size:14px;border-bottom:1px solid #ffffff18;padding:8px 18px}
+.projectPC #content{white-space:normal;font:clamp(14px,1.26vw,18px)/1.45 'Segoe UI',sans-serif;padding:clamp(12px,2vw,30px);overflow-wrap:anywhere}
+.projectPC #content small{display:block;color:#92beda;font-size:.83em;letter-spacing:.04em;margin-bottom:8px}
+.projectPC h2,.projectPC h3{margin:.3em 0 .55em}
+.projectPC .segments{display:flex;gap:6px;margin:10px 0}
+.projectPC .segments i{flex:1;height:4px;background:#253950}
+.projectPC .segments .current{background:#92afff}
+.projectPC .segments .saved{background:#4cc4ac}
+.projectPC blockquote,.projectPC pre,.projectPC .messageCard{background:#07101bb3;border:1px solid #293f56;border-radius:6px;margin:10px 0;padding:.85em;white-space:pre-wrap}
+.projectPC pre{color:#8addbc;font-size:.9em}
+.projectPC #content button{background:#94cff4;color:#061725;font-size:1em;text-align:left;padding:.65em 1em;border-radius:6px;margin-top:8px}
+.projectPC #content button:hover{background:#e4f4ff}
+.messageCard b{font:bold 1em Segoe UI,sans-serif;display:block;color:#ff887f;margin-top:.6em}
+.projectPC .capture{font-size:.8em;width:min(100%,490px);padding:1px 10px;background:#1f3447;border-radius:8px}
+.projectPC .reaction{margin-top:10px}
+.projectPC .reaction strong{color:#84ccee;margin-right:6px}
+.projectPC .reminder{background:#e5c994;color:#261e17;padding:.6em;margin-top:14px;border-radius:4px}
+@media(max-height:540px){#pc.projectPC #apps{gap:0}#pc.projectPC #apps button{padding:3px 0;font-size:11px}#pc.projectPC article{right:2vw;bottom:52px}.projectPC #content{padding:10px}.projectPC h2{font-size:1.2em}.projectPC #content button{margin-top:3px}}

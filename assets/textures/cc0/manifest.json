@@ -1,0 +1,14 @@
+[
+  {
+    "name": "bark_tree",
+    "assetId": "Bark014",
+    "license": "CC0 1.0 (ambientCG)",
+    "usage": "Ormandaki agac govdeleri",
+    "maps": {
+      "normalMap": "assets/textures/cc0/bark_tree/Bark014_1K-JPG_NormalGL.jpg",
+      "roughnessMap": "assets/textures/cc0/bark_tree/Bark014_1K-JPG_Roughness.jpg",
+      "aoMap": "assets/textures/cc0/bark_tree/Bark014_1K-JPG_AmbientOcclusion.jpg",
+      "map": "assets/textures/cc0/bark_tree/Bark014_1K-JPG_Color.jpg"
+    }
+  }
+]

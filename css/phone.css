@@ -1,0 +1,39 @@
+#phone{position:fixed;inset:0;display:grid;place-items:center;z-index:1;background:#04101b38;overflow:hidden;--unit:min(1vh,1.85vw,8px)}
+#handset{font:calc(var(--unit)*2.1)/1.35 'Segoe UI',sans-serif;width:22em;height:43em;padding:1.1em;border:.42em solid #090b0e;border-radius:3em;box-shadow:0 0 0 2px #727c88,0 2em 5em #0009;position:relative;color:#fff;background:radial-gradient(ellipse 130% 70% at 125% 93%,#081424 50%,#3d6c8c 50.4%,transparent 53%),radial-gradient(ellipse 110% 95% at -17% 115%,#162941 60%,#477897 60.5%,transparent 67%),radial-gradient(ellipse at 90% 68%,#315875,transparent 60%),linear-gradient(145deg,#1c3242,#080f1c 60%,#142d43);transform:translateY(125%) rotate(8deg);transition:transform .45s ease-in-out}
+#phone.up #handset{transform:none}
+#handset:after{content:'';position:absolute;bottom:.55em;left:34%;width:32%;height:.25em;border-radius:1em;background:white}
+#handset .status{display:flex;justify-content:space-between;padding:0 .8em;font-size:.88em;font-weight:600}
+#handset .status i{position:absolute;left:37%;width:26%;height:1.55em;top:.8em;background:#040609;border-radius:2em}
+#phonePage{height:95%;display:flex;flex-direction:column;align-items:center;gap:1em;padding-block:1.5em .6em}
+#phonePage .clock{font:300 6.2em/1 'Segoe UI';letter-spacing:-.065em;margin-top:.39em;padding-right:.07em}
+#phonePage button{font:600 1em 'Segoe UI';justify-content:center;padding:.92em 1em;border-radius:1em;color:white;background:#22374c;width:100%}
+#phonePage button:hover:enabled{background:#456788}
+#phonePage button:disabled{opacity:.55;cursor:default}
+#phonePage #snooze{background:#ffac45;color:#191512;font-size:1.25em;border-radius:2em;width:80%;margin-top:auto}
+#phonePage #dismiss{background:transparent;margin-bottom:1.2em}
+#phonePage #dismiss.pressed{background:#994f48}
+.alarmLabel{color:#ffd18f;font-size:1.2em}
+.alerts,.answers{width:100%;display:grid;gap:.6em}
+.alerts{margin-top:2em}
+#phonePage .alerts button{justify-content:start;font-size:.9em;background:#0c1d30df;min-height:4em}
+.contact{font-size:1.25em;display:flex;align-items:center;gap:.65em;align-self:start;font-weight:600}
+.contact b{margin:0;font:bold 1.1em Arial;background:#557e93;border-radius:50%;padding:.42em .8em}
+.thread{flex:1;overflow:auto;width:100%;min-height:0}
+.thread div{background:#24394a;border-radius:.3em 1em 1em;padding:.64em .85em;width:fit-content;max-width:90%;margin:.65em 0}
+.thread time{display:block;font-size:.75em;text-align:right;color:#b1cada}
+.thread .sent{margin-left:auto;background:#175650;border-radius:1em .3em 1em 1em}
+.answers{grid-template-columns:1fr 1fr}
+#phonePage .answers button{font-size:.87em;padding:.9em .5em;background:#326080}
+#steam{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,#cee9f122,#e1f4ffcc);animation:mist 6.05s both}
+@keyframes mist{0%,100%{opacity:0}17%,83%{opacity:1}}
+
+#handset .status b{font:600 1em Arial;margin:0}
+#handset .status svg{width:4.2em;height:1.2em;fill:currentColor}
+#enableAlarm{position:absolute;top:8%;left:0;right:0;margin:auto;width:fit-content;background:#253d54;border:1px solid #7993ac;padding:.4em .8em;border-radius:2em;font-size:.9em}
+#phonePage #snooze:active{transform:scale(.95)}
+
+.mailDraft{font-size:.88em;overflow:auto;width:100%;padding-right:.4em;scrollbar-width:thin}
+.mailDraft div{padding:.66em 0;border-top:1px solid #cbe7ff40}
+.mailDraft a{display:flex;align-items:center;gap:1em;padding:.55em;background:#09192f;border-radius:.6em;color:#abdbff}
+.mailDraft img{height:4em;mix-blend-mode:normal}
+#phonePage #mailSend{background:#236b86;margin-top:auto}

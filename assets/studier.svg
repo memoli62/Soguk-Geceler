@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">
+<defs>
+ <linearGradient id="coat" x2=".8" y2="1"><stop stop-color="#446c63"/><stop offset="1" stop-color="#121e32"/></linearGradient>
+ <linearGradient id="hair" x2=".35" y2="1"><stop stop-color="#543e41"/><stop offset="1" stop-color="#191824"/></linearGradient>
+ <linearGradient id="face" x2=".38" y2="1"><stop stop-color="#b47461"/><stop offset="1" stop-color="#f2bd93"/></linearGradient>
+</defs>
+<g stroke="#121421" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="url(#coat)" d="M6 260l11-47q4-14 43-27-13-22 14-32 38-13 96-2 25 4 14 35 36 13 41 30l10 43"/>
+ <path fill="#121827" d="M66 170q47-29 111 1l-40 51z"/>
+ <path fill="#c7876b" d="M94 132l-5 49 48 33 23-35-7-56"/>
+ <path fill="#91544e" stroke="none" d="M95 142l-2 19 42 34 23-22-5-40"/>
+ <path fill="url(#face)" d="M66 89q-16-9-13 13 2 16 25 21l15 23 36 24q10 7 20-2l24-21 12-44 1-43-102-7z"/>
+ <path fill="#a95c55" stroke="none" d="M66 100l16 8 5 15 28 33-19-12-17-25zM83 94l12 11 19-29 12 14 30-20 23 21 2-31-98-5z"/>
+ <path fill="url(#hair)" d="M70 101Q45 84 44 54l9 5-5-28 13 6Q71 9 115 17l-9-9q37-1 52 16 28-8 41 19l-12-3q19 15 10 49l-10-11-7 17-14-39q-8 20-38 30l12-22q-16 19-43 25l6-15-17 17-4 21z"/>
+ <path fill="#80605a" stroke="none" d="M65 52q10-29 54-28L90 40l16-2zM133 23q24 4 26 15z"/>
+ <path fill="none" d="M102 88l26 10m29-1 18-9M105 107q10-8 22-1m31-1q9-5 15 1"/>
+ <path fill="#322336" d="M116 105v7m50-8v6" stroke-width="7"/>
+ <path fill="none" stroke="#9f5b52" stroke-width="2.5" d="M147 110l4 14-7 2m-36-8 15 1m38-2 9-1"/>
+ <path d="M130 142l21-2" stroke-width="3"/>
+ <path fill="url(#coat)" d="M55 181q-5-16 20-19l68 52-33 19zM139 213l31-53q23 4 17 24l-29 44z"/>
+ <path fill="none" stroke="#8da1b6" stroke-width="2" d="M16 233l6-20 38-21m16-14 44 34m45-5 16-24"/>
+ <path fill="none" stroke="#c3c2ba" stroke-width="3" d="M108 224l-4 34m54-37 2 33"/>
+ <path fill="none" stroke="#111928" d="M49 222l11 37m132-29-8 29"/>
+<path fill="none" stroke="#182335" stroke-width="12" d="M49 95C29 -18 200 -18 194 91"/>
+<rect x="44" y="68" width="38" height="65" rx="17" fill="#1f3341"/><rect x="49" y="79" width="23" height="43" rx="11" fill="#55939a"/>
+<rect x="183" y="73" width="20" height="49" rx="10" fill="#274454"/></g></svg>

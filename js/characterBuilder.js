@@ -261,7 +261,8 @@ const CharacterBuilder=(()=>{
    const lower=joint(elbow,'forearm.'+side,0,0)
    const wrist=joint(lower,'hand.'+side,0,-.323)
    const palm=Cast.hand(wrist,-s,skin)
-   palm.root.scale.setScalar(.88)
+   palm.root.scale.setScalar(.97)
+   Cast.oval(lower,skin,0,-.292,0,.032,.044,.029)
    shell(upper,coat,[[-.349,.04,.049],[-.315,.064,.066],[-.263,.061,.062],[-.231,.067,.071],[-.203,.066,.068],[-.102,.078,.079],[-.043,.083,.09],[.005,.08,.086],[.049,.058,.068],[.078,.005,.005]],.024)
    shell(lower,coat,[[-.273,.046,.048],[-.236,.055,.054],[-.227,.062,.062],[-.21,.057,.062],[-.186,.065,.069],[-.112,.062,.07],[-.062,.066,.068],[.012,.063,.067],[.044,.035,.04]],.032)
    shell(lower,0x23262d,[[-.285,.044,.042],[-.277,.05,.05],[-.237,.051,.052],[-.225,.053,.054]])
@@ -282,8 +283,8 @@ const CharacterBuilder=(()=>{
      shoulder.quaternion.setFromUnitVectors(down,bend.normalize())
      elbow.quaternion.setFromUnitVectors(down,end.normalize().applyQuaternion(shoulder.quaternion.clone().invert()))
      wrist.quaternion.copy(shoulder.quaternion).multiply(elbow.quaternion).invert()
-     palm.root.rotation.set(-1.46+lift*2.99,s*1.29*(1-lift),-wave*3+s*.1,'YXZ')
-     palm.curl(.48*(1-lift))
+     palm.root.rotation.set(-1.46+lift*2.99,-s*(1.44+(PI-1.44)*lift),-wave*3+s*.08,'YXZ')
+     palm.curl(.26*(1-lift))
    }
    return {arm:shoulder,elbow,wrist,palm,reach}
  }
@@ -348,7 +349,10 @@ const CharacterBuilder=(()=>{
      }
    }
    function wash(stroke){
-     for(const {s,reach} of limbs)reach(0,0,0,new V(s*.055,1.04+s*.025*stroke,.69+s*.037*stroke))
+     for(const {s,reach,palm} of limbs){
+       reach(0,0,0,new V(s*.055,1.04+s*.025*stroke,.69+s*.037*stroke))
+       palm.root.rotation.set(-.14,PI,-s*(1.35+.15*stroke),"YXZ")
+     }
    }
    const hem=spine.getObjectByName("coatHem")
    function crouch(amount){

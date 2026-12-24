@@ -200,9 +200,9 @@ function createGrandFinale(world,api){
      const hand=new V(-.29,.79,.06).lerp(new V(-.31,.905,-.20),back)
      hand.lerp(reach,out);hand.x-=.18*sin(PI*out)
      right.reach(0,0,0,hand)
-     right.palm.root.rotation.x=-1.46-.86*out
-     right.palm.root.rotation.y=-1.29*(1-out)
-     right.palm.curl(.5+.79*back)
+     right.palm.root.rotation.x=-1.46+.88*out
+     right.palm.root.rotation.y=1.44+(PI-1.44)*out
+     right.palm.curl(.26+.69*back)
      camera.position.lerpVectors(start,view,f)
      camera.lookAt(focus.clone().lerp(dial,f))
    })
